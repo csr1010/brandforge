@@ -1,0 +1,122 @@
+[
+  {
+    "id": "intentional-misspelling",
+    "name": "Intentional Misspelling / Phonetic Twist",
+    "mechanism": "Take a crystal-clear real action or noun and alter 1-2 letters (e.g., i->y, er->r, c->k, double letter) to make an everyday word ownable and trademarkable.",
+    "whenToUse": "Consumer apps, mobility, marketplaces, or social platforms where instant comprehension matters more than literal spelling.",
+    "tradeoffs": "Can fail the Radio Test if too obscure; risky in high-trust enterprise/fintech unless the phonetic swap is intuitive (e.g. i -> y).",
+    "bestForMetrics": ["adoption", "virality", "everyday utility", "speed"],
+    "examples": ["Lyft (Lift)", "Fiverr (Fiver)", "Reddit (Read it)", "Chegg"],
+    "heuristicSignals": { "phoneticTwist": true }
+  },
+  {
+    "id": "dropped-vowel",
+    "name": "Dropped Vowel / Elision",
+    "mechanism": "Remove an unstressed vowel before a final consonant (-er -> -r, -le -> -l) to create visual compression and modern cadence.",
+    "whenToUse": "Developer tools, creative platforms, or media products aiming for compact, punchy visual marks.",
+    "tradeoffs": "Overused in Web 2.0 era; works best only if pronunciation remains 100% obvious.",
+    "bestForMetrics": ["speed", "compactness", "craft"],
+    "examples": ["Flickr", "Tumblr", "Scribd", "Grindr"],
+    "heuristicSignals": { "droppedVowelEnding": true }
+  },
+  {
+    "id": "scale-or-concept-contrast",
+    "name": "Scale / Playful Metaphor Contrast",
+    "mechanism": "Pair an unexpected scale modifier or warm human noun (Tiny, Micro, Grand, Folk) with a theatrical, collective, or serious domain noun to signal approachable orchestration.",
+    "whenToUse": "Multi-agent systems, collaborative tools, simulation, or research tools that could otherwise sound cold or intimidating.",
+    "tradeoffs": "May feel too whimsical for defense/heavy compliance unless anchored by strong craft.",
+    "bestForMetrics": ["collaboration", "accessibility", "human-alignment", "simulation"],
+    "examples": ["TinyTroupe", "PostHog", "Mailchimp", "HuggingFace"],
+    "heuristicSignals": { "contrastPair": true }
+  },
+  {
+    "id": "symbol-plus-negation",
+    "name": "Scientific / Domain Symbol + Negation",
+    "mechanism": "Combine a technical/physics/math root representing the customer's enemy metric with a crisp negation or zeroing particle.",
+    "whenToUse": "Infrastructure, fintech, data pipelines, or workflow tools whose core promise is eliminating friction, latency, or error.",
+    "tradeoffs": "Technical insiders love the Easter-egg meaning; ensure the whole word still sounds rhythmic to outsiders.",
+    "bestForMetrics": ["zero-friction", "latency reduction", "error elimination", "automation"],
+    "examples": ["MuNo (Mu friction + No less)", "ZeroTier", "Unkey"],
+    "heuristicSignals": { "negationOrZeroRoot": true }
+  },
+  {
+    "id": "reframed-physical-artifact",
+    "name": "Reframed Physical or Geometric Artifact",
+    "mechanism": "Borrow a simple, tactile, non-industry word (line, loom, beam, stripe, compass) whose physical behavior mirrors your product's outcome.",
+    "whenToUse": "Category-defining SaaS, devtools, or fintech seeking timeless authority and massive room to expand.",
+    "tradeoffs": "Exact .com domains are often expensive or taken, requiring careful domain & category differentiation.",
+    "bestForMetrics": ["clarity", "trust", "precision", "scalability"],
+    "examples": ["Stripe", "Linear", "Loom", "Notion", "Square"],
+    "heuristicSignals": { "singleShortLexical": true }
+  },
+  {
+    "id": "kinetic-verb-as-brand",
+    "name": "Kinetic Verb-as-Brand",
+    "mechanism": "Choose a crisp 1-2 syllable action verb that describes the immediate customer moment—so users naturally turn the brand into a verb.",
+    "whenToUse": "Communication, search, workflow execution, or real-time collaboration tools.",
+    "tradeoffs": "Common verbs face trademark crowding; best when paired with an unexpected category.",
+    "bestForMetrics": ["speed", "frequency", "habit formation", "real-time"],
+    "examples": ["Zoom", "Slack", "Render", "Cohere"],
+    "heuristicSignals": { "shortActionCadence": true }
+  },
+  {
+    "id": "etymological-compression",
+    "name": "Etymological Root Compression",
+    "mechanism": "Fuse a classical root (Latin, Greek, Sanskrit, Norse) tied to your core virtue with a modern kinetic ending (2-3 syllables, high phonetic polish).",
+    "whenToUse": "Deep tech, AI, security, biotech, or cloud platforms needing gravitas and strong trademark defensibility.",
+    "tradeoffs": "Avoid sounding overly pharmaceutical; keep syllables <= 3 and spelling unambiguous.",
+    "bestForMetrics": ["reliability", "security", "intelligence", "precision"],
+    "examples": ["Vercel (Veritas/Vertex + Cel)", "Anthropic", "Palantir", "Aether"],
+    "heuristicSignals": { "classicalRootCompression": true }
+  },
+  {
+    "id": "invented-phonetic-artifact",
+    "name": "Pure Invented Phonetic Artifact (Neologism)",
+    "mechanism": "Engineer a brand-new 4-8 letter word using deliberate sound symbolism (plosives for speed/precision, sonorants for calm/fluidity) with zero prior meaning.",
+    "whenToUse": "When a category is heavily crowded and maximum trademark + .com availability + blank-slate meaning are top priorities.",
+    "tradeoffs": "Requires strong brand narrative at launch so customers attach meaning quickly.",
+    "bestForMetrics": ["uniqueness", "trademark moat", "global neutrality", "domain availability"],
+    "examples": ["Figma", "Klaviyo", "Kodak", "Zillow", "Vanta"],
+    "heuristicSignals": { "neologismProfile": true }
+  },
+  {
+    "id": "natural-predator-or-phenomenon",
+    "name": "Nature / Phenomenon Precision Metaphor",
+    "mechanism": "Name the brand after a natural organism, weather system, optical effect, or astronomical phenomenon famous for the exact metric you optimize.",
+    "whenToUse": "Observability, security, autonomous agents, geospatial, or analytics.",
+    "tradeoffs": "Check Wikipedia & regional associations carefully so the metaphor isn't overloaded.",
+    "bestForMetrics": ["vigilance", "precision", "autonomy", "reach"],
+    "examples": ["Kestrel", "Mistral", "Meridian", "Aurora"],
+    "heuristicSignals": { "natureOrPhenomenon": true }
+  },
+  {
+    "id": "paradox-or-oxymoron",
+    "name": "Paradox / Productive Tension",
+    "mechanism": "Juxtapose two seemingly opposing ideas (e.g., Quiet + Thunder, Soft + Iron, Still + Motion) to create an immediate curiosity hook.",
+    "whenToUse": "Challenger brands disrupting bloated legacy incumbents.",
+    "tradeoffs": "Needs disciplined positioning copy so the paradox clarifies rather than confuses.",
+    "bestForMetrics": ["differentiation", "disruption", "memorability"],
+    "examples": ["OpenAI", "Liquid Death", "Darktrace"],
+    "heuristicSignals": { "compoundTension": true }
+  },
+  {
+    "id": "humble-anti-jargon",
+    "name": "Humble / Anti-Jargon Everyday Contrast",
+    "mechanism": "When every competitor uses hyper-technical or sterile sci-fi names, choose an unpretentious, warm, tactile word.",
+    "whenToUse": "Crowded AI, productivity, or developer tools suffering from 'AI/Nexus/Quantum' fatigue.",
+    "tradeoffs": "Can under-communicate technical depth if visual identity and copy aren't razor-sharp.",
+    "bestForMetrics": ["warmth", "approachability", "anti-hype trust"],
+    "examples": ["Granola", "Clay", "Toast", "Apple"],
+    "heuristicSignals": { "warmContrast": true }
+  },
+  {
+    "id": "technical-primitive-reframe",
+    "name": "Technical / Physics Primitive Reframe",
+    "mechanism": "Promote a low-level math, graphics, or systems primitive (raycast, tensor, vector, mutex, kernel) into the flagship brand name.",
+    "whenToUse": "Developer tools, infrastructure, AI tooling, and engineering-led products.",
+    "tradeoffs": "High resonance with engineers; may feel opaque to non-technical buyers.",
+    "bestForMetrics": ["performance", "engineering rigor", "accuracy"],
+    "examples": ["Raycast", "TensorFlow", "Convex", "Prisma", "Temporal"],
+    "heuristicSignals": { "technicalPrimitive": true }
+  }
+]

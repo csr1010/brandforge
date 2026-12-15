@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrandForge — Cognitive Agentic Brand Studio</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="brand-mark">
+          <span class="logo-dot"></span>
+          <div>
+            <h1>BrandForge</h1>
+            <span class="subtitle">Cognitive Brand Creation &amp; Simulation Studio • MCP-Ready</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="mcpBadge" class="pill pill-subtle" title="Streamable HTTP MCP endpoint">MCP: /mcp</span>
+          <button id="exportCharterBtn" class="btn btn-secondary">Export Brand Charter</button>
+          <button id="resetProjectBtn" class="btn btn-ghost">New Project</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <!-- Left Sidebar: BYO Model & Epistemic Memory -->
+        <aside class="sidebar">
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Plug Your Model</h2>
+              <span class="pill pill-accent">BYO LLM</span>
+            </div>
+            <div class="form-grid">
+              <label>
+                Provider
+                <select id="providerSelect">
+                  <option value="ollama">Ollama (Free Local)</option>
+                  <option value="openai">OpenAI</option>
+                  <option value="anthropic">Anthropic Claude</option>
+                  <option value="google">Google Gemini</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="custom">Custom OpenAI-Compatible</option>
+                </select>
+              </label>
+              <label>
+                Model ID
+                <input id="modelInput" type="text" placeholder="llama3.1:8b" />
+              </label>
+              <label id="apiKeyRow">
+                API Key <span class="hint">(browser-only)</span>
+                <input id="apiKeyInput" type="password" placeholder="sk-... (optional for Ollama)" />
+              </label>
+              <label id="baseUrlRow">
+                Base URL <span class="hint">(optional)</span>
+                <input id="baseUrlInput" type="text" placeholder="http://localhost:11434/v1" />
+              </label>
+              <label class="checkbox-row">
+                <input id="liveLookupCheck" type="checkbox" checked />
+                <span>Live RDAP + Wikipedia/GitHub/npm checks</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>Epistemic Gaps</h2>
+              <span class="pill pill-subtle">Goal Loop</span>
+            </div>
+            <p class="strategy-line" id="nextStrategyText">Waiting to start discovery...</p>
+            <ul id="gapsList" class="compact-list"></ul>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h2>SQLite Memory-RAG</h2>
+              <span id="ragStatsBadge" class="pill pill-subtle">0 indexed</span>
+            </div>
+            <div class="memory-block">
+              <div class="mem-label">Shortlisted</div>
+              <div id="memShortlisted" class="tag-row"><span class="muted">None yet</span></div>
+            </div>
+            <div class="memory-block">
+              <div class="mem-label">Rejected (Avoid Repeating)</div>
+              <div id="memRejected" class="tag-row"><span class="muted">None yet</span></div>
+            </div>
+            <div class="memory-block">
+              <div class="mem-label">Learned Preferences</div>
+              <ul id="memPrefs" class="compact-list"></ul>
+            </div>
+          </section>
+        </aside>
+
+        <!-- Center: Cognitive Agent Chat -->
+        <section class="chat-column">
+          <div id="chatMessages" class="chat-messages">
+            <div class="msg msg-assistant">
+              <div class="msg-meta">BrandForge Cognitive Strategist</div>
+              <div class="msg-body">
+                <p>
+                  Tell me about the venture you're starting—or drop any draft names you already have in mind.
+                </p>
+                <p class="muted">
+                  Instead of jumping to generic two-word mashups, I'll probe your <strong>underlying intention</strong>,
+                  <strong>customer outcome</strong>, and <strong>north-star metrics</strong>, check phonetic &amp;
+                  regional slang traps, verify live domains via RDAP, and blind-test contenders with simulated target personas.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-starters" id="quickStarters">
+            <button class="chip" data-prompt="We're building an autonomous DevOps incident investigator that turns 3am alert storms into a single root-cause fix in 60 seconds. Target audience: exhausted SRE teams. Regions: US, UK, EU.">
+              Try SaaS / DevTools Example
+            </button>
+            <button class="chip" data-prompt="We want to test two draft names we already have: StrypeOps and MistFlow. Can you analyze them and help us uncover a better brand direction?">
+              Test Risky Draft Names
+            </button>
+          </div>
+
+          <form id="chatForm" class="chat-input-bar">
+            <textarea
+              id="chatInput"
+              rows="2"
+              placeholder="Describe your company's intention, outcome, metrics, or paste draft names..."
+            ></textarea>
+            <button id="sendBtn" type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </section>
+
+        <!-- Right: Live Brand Canvas, Scorecards, Personas, Quick Tester -->
+        <section class="canvas-column">
+          <div class="tabs">
+            <button class="tab active" data-tab="candidates">Scorecards</button>
+            <button class="tab" data-tab="philosophy">Blueprint</button>
+            <button class="tab" data-tab="skills">Skill Matrix</button>
+            <button class="tab" data-tab="personas">Personas</button>
+            <button class="tab" data-tab="tester">Quick Verifier</button>
+          </div>
+
+          <div id="tab-candidates" class="tab-pane active">
+            <div id="candidatesContainer" class="cards-stack">
+              <div class="empty-state">
+                Verified candidates will appear here with composite scores (0–100), RDAP domain availability, phonetic/famous-brand conflict alerts, and regional slang risk.
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-philosophy" class="tab-pane">
+            <div id="philosophyContainer" class="blueprint-grid"></div>
+          </div>
+
+          <div id="tab-skills" class="tab-pane">
+            <div class="panel">
+              <h3>Add or Update a Naming Philosophy</h3>
+              <form id="addPhilosophyForm" class="form-grid" style="margin-top:8px;">
+                <label>
+                  Philosophy Name
+                  <input id="philNameInput" type="text" placeholder="e.g. Sound-Symbolism Contraction" required />
+                </label>
+                <label>
+                  Mechanism
+                  <input id="philMechInput" type="text" placeholder="How it derives names from business metrics/outcomes" required />
+                </label>
+                <label>
+                  Best For Metrics (comma-separated)
+                  <input id="philMetricsInput" type="text" placeholder="speed, zero-friction, trust" />
+                </label>
+                <label>
+                  Examples (comma-separated)
+                  <input id="philExamplesInput" type="text" placeholder="MuNo, Lyft" />
+                </label>
+                <button type="submit" class="btn btn-secondary">Save Philosophy</button>
+              </form>
+            </div>
+            <div id="skillsContainer" class="cards-stack"></div>
+          </div>
+
+          <div id="tab-personas" class="tab-pane">
+            <div id="personasContainer" class="cards-stack">
+              <div class="empty-state">
+                Simulated target-audience personas (MiroFish / TinyTroupe style) will appear here once the agent stress-tests contenders.
+              </div>
+            </div>
+          </div>
+
+          <div id="tab-tester" class="tab-pane">
+            <div class="panel">
+              <h3>Instant Conflict, Slang &amp; RDAP Domain Tester</h3>
+              <p class="muted">Run the verification engine directly—no LLM key required.</p>
+              <form id="quickVerifyForm" class="form-grid">
+                <label>
+                  Candidate Names (comma-separated)
+                  <input id="quickNamesInput" type="text" placeholder="Kestrel, Strype, MistFlow, Vespera" required />
+                </label>
+                <label>
+                  Target Regions (comma-separated)
+                  <input id="quickRegionsInput" type="text" value="Global, US, UK, EU, IN" />
+                </label>
+                <label>
+                  TLDs (comma-separated)
+                  <input id="quickTldsInput" type="text" value="com, ai, io, dev, co" />
+                </label>
+                <button type="submit" class="btn btn-primary" id="quickVerifyBtn">Verify &amp; Score</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Charter Modal -->
+    <dialog id="charterModal" class="modal">
+      <div class="modal-header">
+        <h2>Step-1 Company Formation Brand Charter</h2>
+        <button id="closeCharterBtn" class="btn btn-ghost">Close</button>
+      </div>
+      <pre id="charterContent" class="charter-pre"></pre>
+      <div class="modal-footer">
+        <button id="copyCharterBtn" class="btn btn-primary">Copy Markdown</button>
+        <button id="copyCharterJsonBtn" class="btn btn-secondary">Copy JSON</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

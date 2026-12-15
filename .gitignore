@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.brandforge/
+*.db
+*.log
+.DS_Store
+
